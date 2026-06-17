@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#232220;
+    --navy:#142B45;
+    --navy-deep:#0D1E33;
+    --maroon:#7A2128;
+    --paper:#EDEAE0;
+    --paper-line:#D8D3C3;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:
+      repeating-linear-gradient(0deg, rgba(0,0,0,0.018) 0px, rgba(0,0,0,0.018) 1px, transparent 1px, transparent 3px);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px 16px;
+  }
+
+  .doc{
+    width:100%;
+    max-width:420px;
+    background:#FBFAF6;
+    border:1px solid var(--paper-line);
+    box-shadow:0 1px 0 rgba(0,0,0,0.04), 0 12px 32px -16px rgba(20,43,69,0.25);
+  }
+
+  /* ---- Letterhead ---- */
+  .letterhead{
+    padding:28px 32px 18px;
+    border-bottom:3px solid var(--navy);
+    text-align:center;
+  }
+  .seal{width:50px;height:50px;margin:0 auto 12px;display:block;}
+  .letterhead .kicker{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--maroon);
+    margin:0 0 5px;
+  }
+  .letterhead h1{
+    font-family:'Source Serif 4',serif;
+    font-weight:700;
+    font-size:22px;
+    margin:0 0 4px;
+    color:var(--navy-deep);
+  }
+  .letterhead .sub{
+    font-size:12.5px;
+    color:#6B6A62;
+  }
+
+  /* ---- Form ---- */
+  .body-area{padding:26px 32px 8px;}
+
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:#6B6A62;
+    margin-bottom:6px;
+  }
+  .field input{
+    width:100%;
+    font-family:'Inter',sans-serif;
+    font-size:14.5px;
+    padding:10px 12px;
+    border:1px solid var(--paper-line);
+    border-radius:2px;
+    background:#FFFFFF;
+    color:var(--ink);
+  }
+  .field input:focus{
+    outline:none;
+    border-color:var(--navy);
+    box-shadow:0 0 0 1px var(--navy);
+  }
+
+  .btn-submit{
+    width:100%;
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:0.01em;
+    padding:11px 16px;
+    border-radius:2px;
+    border:1px solid var(--navy);
+    background:var(--navy);
+    color:#fff;
+    cursor:pointer;
+    transition:background 0.12s ease;
+  }
+  .btn-submit:hover{background:var(--navy-deep);}
+
+  .notice-line{
+    margin:16px 0 0;
+    border-top:1px solid var(--paper-line);
+    padding-top:14px;
+    font-size:11.5px;
+    color:#7A7868;
+    text-align:center;
+    line-height:1.5;
+  }
+
+  .footer-bar{
+    padding:14px 32px 22px;
+    text-align:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:0.06em;
+    color:#9A9888;
+    text-transform:uppercase;
+  }
+
+  @media (max-width:460px){
+    .letterhead, .body-area{padding-left:22px;padding-right:22px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="doc">
+
+  <header class="letterhead">
+    <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="#142B45" stroke-width="2.5"/>
+      <circle cx="50" cy="50" r="36" fill="none" stroke="#142B45" stroke-width="1.2"/>
+      <g stroke="#142B45" stroke-width="1.4">
+        <line x1="50" y1="14" x2="50" y2="22"/>
+        <line x1="50" y1="78" x2="50" y2="86"/>
+        <line x1="14" y1="50" x2="22" y2="50"/>
+        <line x1="78" y1="50" x2="86" y2="50"/>
+        <line x1="25" y1="25" x2="31" y2="31"/>
+        <line x1="69" y1="69" x2="75" y2="75"/>
+        <line x1="75" y1="25" x2="69" y2="31"/>
+        <line x1="31" y1="69" x2="25" y2="75"/>
+      </g>
+      <circle cx="50" cy="50" r="13" fill="#142B45"/>
+      <path d="M50 41 L56 53 L44 53 Z" fill="#FBFAF6"/>
+    </svg>
+    <p class="kicker">Election Administration · Restricted Access</p>
+    <h1>Admin Login</h1>
+    <p class="sub">Election Management System</p>
+  </header>
+
+  <div class="body-area">
+    <form method="POST">
+
+      <div class="field">
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          placeholder="Enter your username"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Enter your password"
+          required
+        >
+      </div>
+
+      <button type="submit" class="btn-submit">Login</button>
+
+      <p class="notice-line">This system is restricted to authorised election administrators. Unauthorised access attempts are logged.</p>
+
+    </form>
+  </div>
+
+  <footer class="footer-bar">EMS · Administrator Access Only</footer>
+
+</div>
+
+</body>
+</html>

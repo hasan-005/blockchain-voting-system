@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blockchain Voting System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#232220;
+    --navy:#142B45;
+    --navy-deep:#0D1E33;
+    --maroon:#7A2128;
+    --paper:#EDEAE0;
+    --paper-line:#D8D3C3;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:
+      repeating-linear-gradient(0deg, rgba(0,0,0,0.018) 0px, rgba(0,0,0,0.018) 1px, transparent 1px, transparent 3px);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px 16px;
+  }
+
+  .doc{
+    width:100%;
+    max-width:460px;
+    background:#FBFAF6;
+    border:1px solid var(--paper-line);
+    box-shadow:0 1px 0 rgba(0,0,0,0.04), 0 12px 32px -16px rgba(20,43,69,0.25);
+  }
+
+  /* ---- Letterhead ---- */
+  .letterhead{
+    padding:32px 36px 22px;
+    border-bottom:3px solid var(--navy);
+    text-align:center;
+  }
+  .seal{width:56px;height:56px;margin:0 auto 14px;display:block;}
+  .letterhead .kicker{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--maroon);
+    margin:0 0 8px;
+  }
+  .letterhead h1{
+    font-family:'Source Serif 4',serif;
+    font-weight:700;
+    font-size:24px;
+    line-height:1.3;
+    margin:0 0 8px;
+    color:var(--navy-deep);
+  }
+  .letterhead p.sub{
+    font-size:13px;
+    color:#6B6A62;
+    margin:0;
+  }
+
+  /* ---- Body ---- */
+  .body-area{padding:28px 36px 14px;}
+
+  .ledger-line{
+    display:flex;
+    justify-content:space-between;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:#9A9888;
+    border-bottom:1px solid var(--paper-line);
+    padding-bottom:14px;
+    margin-bottom:22px;
+    letter-spacing:0.04em;
+  }
+
+  .group-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:#8C8A80;
+    margin:0 0 10px;
+  }
+
+  .btn{
+    display:block;
+    width:100%;
+    text-align:center;
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:0.01em;
+    text-decoration:none;
+    padding:12px 18px;
+    border-radius:2px;
+    margin-bottom:10px;
+    transition:background 0.12s ease, color 0.12s ease;
+  }
+
+  .btn.outline{
+    border:1px solid var(--navy);
+    color:var(--navy-deep);
+    background:transparent;
+  }
+  .btn.outline:hover{background:var(--navy);color:#fff;}
+
+  .btn.solid{
+    border:1px solid var(--navy);
+    background:var(--navy);
+    color:#fff;
+  }
+  .btn.solid:hover{background:var(--navy-deep);}
+
+  .divider{
+    margin:22px 0 16px;
+    border-top:1px dashed var(--paper-line);
+    position:relative;
+    text-align:center;
+  }
+  .divider span{
+    position:relative;
+    top:-9px;
+    background:#FBFAF6;
+    padding:0 10px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:#9A9888;
+  }
+
+  .btn.admin{
+    border:1px solid var(--maroon);
+    color:var(--maroon);
+    background:transparent;
+  }
+  .btn.admin:hover{background:var(--maroon);color:#fff;}
+
+  /* ---- Footer ---- */
+  .footer-note{
+    padding:14px 36px 26px;
+    text-align:center;
+    font-size:11px;
+    color:#9A9888;
+    line-height:1.5;
+  }
+
+  @media (max-width:460px){
+    .letterhead, .body-area, .footer-note{padding-left:22px;padding-right:22px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="doc">
+
+  <header class="letterhead">
+    <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="#142B45" stroke-width="2.5"/>
+      <circle cx="50" cy="50" r="36" fill="none" stroke="#142B45" stroke-width="1.2"/>
+      <g stroke="#142B45" stroke-width="1.4">
+        <line x1="50" y1="14" x2="50" y2="22"/>
+        <line x1="50" y1="78" x2="50" y2="86"/>
+        <line x1="14" y1="50" x2="22" y2="50"/>
+        <line x1="78" y1="50" x2="86" y2="50"/>
+        <line x1="25" y1="25" x2="31" y2="31"/>
+        <line x1="69" y1="69" x2="75" y2="75"/>
+        <line x1="75" y1="25" x2="69" y2="31"/>
+        <line x1="31" y1="69" x2="25" y2="75"/>
+      </g>
+      <circle cx="50" cy="50" r="13" fill="#142B45"/>
+      <path d="M50 41 L56 53 L44 53 Z" fill="#FBFAF6"/>
+    </svg>
+    <p class="kicker">Digital Election Portal</p>
+    <h1>Blockchain Based Secure Voting System</h1>
+    <p class="sub">Identity-verified electronic voting for MLA &amp; MP elections</p>
+  </header>
+
+  <div class="body-area">
+
+    <div class="ledger-line">
+      <span>SYSTEM: ONLINE</span>
+      <span>SECURITY: BLOCKCHAIN-VERIFIED</span>
+    </div>
+
+    <p class="group-label">Voter Access</p>
+    <a href="/register" class="btn outline">Register</a>
+    <a href="/login" class="btn solid">Voter Login</a>
+
+    <div class="divider"><span>Administration</span></div>
+
+    <a href="/admin-login" class="btn admin">Admin Login</a>
+
+  </div>
+
+  <p class="footer-note">For registered voters and authorised administrators only. All access is logged for audit purposes.</p>
+
+</div>
+
+</body>
+</html>
