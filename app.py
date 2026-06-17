@@ -7,7 +7,7 @@ import os
 import base64
 from flask import session
 from utils import create_vote_block
-from utils import create_vote_block
+
 app = Flask(__name__)
 app.secret_key = "blockchain_voting_secret_key"
 
@@ -547,11 +547,5 @@ def receipt(block_id):
             )
 
     return "Receipt Not Found"
+app = Flask(__name__)
 
-if __name__ == "__main__":
-    app.run(debug=True)
-import os
-
-if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 8080))
-    app.run(host="0.0.0.0", port=port)
